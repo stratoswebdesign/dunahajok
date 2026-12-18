@@ -1,0 +1,17 @@
+{
+  "boat": "Duna 6.1 Kadét",
+  "source": "Polycam LiDAR, 2026-12-03, exterior + interior scans registered into the boat's frame",
+  "count": 317859,
+  "bytes": 2860731,
+  "layout": "uint16 x,y,z * count (little endian), then uint8 r,g,b * count",
+  "axes": "x length (bow +x), y up, z across (starboard +z); metres, centred on the bounding box",
+  "half": [
+    2.95214,
+    0.71001,
+    1.09107
+  ],
+  "dequantise": "metres = (u16 / 65535 * 2 - 1) * half",
+  "voxel": 0.0115,
+  "stations": 39,
+  "prefix": "any prefix is an even subsample (one point per 32-voxel cell first, then 16, 8, 4, 2, 1)"
+}

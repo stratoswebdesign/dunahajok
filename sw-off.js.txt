@@ -1,0 +1,20 @@
+// THE OFF SWITCH. Copy this file's contents over public/sw.js and deploy: every browser that holds the site's worker replaces it with this one on its next visit, and this one deletes the worker's caches and unregisters itself (take <SiteServiceWorker /> out of SiteShell in the same or a later deploy, or it is registered and removed again on each visit).
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      const prefix = `duna-hajok|${new URL(self.registration.scope).pathname}|`;
+      try {
+        const names = await caches.keys();
+        await Promise.all(names.filter((n) => n.startsWith(prefix)).map((n) => caches.delete(n)));
+      } catch {
+        /* the caches are harmless without a worker to read them */
+      }
+      try {
+        await self.registration.unregister();
+      } catch {
+        /* the next visit tries again */
+      }
+    })(),
+  );
+});

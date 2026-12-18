@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /dev/
+Disallow: /preview/
+Disallow: /prototype/
+
+Host: https://dunahajok.hu
+Sitemap: https://dunahajok.hu/sitemap.xml
